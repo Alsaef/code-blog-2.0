@@ -19,6 +19,16 @@ const NavBar = () => {
           Code Spot
         </Link>
       </li>
+
+      <li>
+         <Link
+          href="/deep-check-ai"
+          className="hover:text-indigo-500 transition-colors font-medium"
+          onClick={() => setMenuOpen(false)}
+        >
+           DeepCheckAI
+        </Link>
+      </li>
       {/* Add more links here if needed */}
     </>
   );
