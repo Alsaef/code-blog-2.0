@@ -3,13 +3,26 @@ import Link from 'next/link';
 import React from 'react';
 import { FaArrowLeft } from 'react-icons/fa';
 
+const API_BASE_URL =
+  process.env.NEXT_PUBLIC_URI_API || "https://codeblog-server.vercel.app";
+
 export async function generateMetadata({ params }) {
   try {
     const {id} = await params;
     const res = await fetch(
-      `${process.env.NEXT_PUBLIC_URI_API}/api/v1/blog/${id}`,
+      `${API_BASE_URL}/api/v1/blog/${id}`,
       { cache: "no-store" }
     );
+    if (!res.ok) {
+      return {
+        title: "Blog Not Found",
+        description: "The blog post you are looking for does not exist.",
+        robots: {
+          index: false,
+          follow: false,
+        },
+      };
+    }
     const blog = await res.json();
 
     
@@ -124,12 +137,37 @@ export async function generateMetadata({ params }) {
 
 const page = async({params}) => {
   let {id}= await params
-  
-   const res = await fetch(
-    `${process.env.NEXT_PUBLIC_URI_API}/api/v1/blog/${id}`,
-    { cache: "no-store" }
-  );
-  const blog = await res.json();
+  let blog = null;
+
+  try {
+    const res = await fetch(
+      `${API_BASE_URL}/api/v1/blog/${id}`,
+      { cache: "no-store" }
+    );
+    if (res.ok) {
+      blog = await res.json();
+    }
+  } catch (error) {
+    console.warn("Could not reach blog API:", error?.message || error);
+  }
+
+  if (!blog) {
+    return (
+      <div className='my-28 mx-auto max-w-2xl px-4 text-center text-white'>
+        <Link href={'/'}>
+          <button className="btn my-8 btn-lg btn-primary inline-flex items-center gap-2">
+            <FaArrowLeft /> Back To Home
+          </button>
+        </Link>
+        <div className="bg-gray-900 border border-gray-700 rounded-xl p-8">
+          <h1 className="text-2xl font-semibold">Blog post unavailable</h1>
+          <p className="mt-2 text-gray-400">
+            Could not load this blog post right now. Ensure the backend server is running and try again.
+          </p>
+        </div>
+      </div>
+    );
+  }
 
  
     return (

@@ -1,18 +1,7 @@
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 import Provider from "@/Provider/Provider";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 export const metadata = {
   title: "Code Blog AI",
@@ -79,8 +68,19 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body
       suppressHydrationWarning={true}
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className="antialiased"
       >
+        {process.env.NODE_ENV === "production" && (
+          <style>{`
+            vercel-live-feedback,
+            #vercel-live-feedback,
+            vercel-toolbar,
+            #vercel-toolbar,
+            [data-vercel-toolbar] {
+              display: none !important;
+            }
+          `}</style>
+        )}
         
         <Provider>
           <header>

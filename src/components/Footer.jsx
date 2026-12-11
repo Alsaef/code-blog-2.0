@@ -5,7 +5,7 @@ const Footer = () => {
         <div>
            <footer className="footer sm:footer-horizontal footer-center bg-base-300 text-base-content p-4">
   <aside>
-    <p>Copyright © {new Date().getFullYear()} - Develop by Al Saef Ratul</p>
+    <p>Copyright (c) 2026 - Developed by Al Saef Ratul</p>
   </aside>
 </footer>
         </div>
