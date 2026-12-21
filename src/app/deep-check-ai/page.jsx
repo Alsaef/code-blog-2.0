@@ -15,6 +15,7 @@ import {
   formatResultForCopy,
   normalizeScanResult,
 } from './scanUtils';
+import LiveScreenCheckPanel from './LiveScreenCheckPanel';
 
 const SCAN_TIMEOUT_MS = 12000;
 const API_BASE_URL =
@@ -46,6 +47,7 @@ function getStatusTheme(status) {
 }
 
 const DeepCheckAI = () => {
+  const [activeTab, setActiveTab] = useState('link');
   const [url, setUrl] = useState('');
   const [lastUrl, setLastUrl] = useState('');
   const [isScanning, setIsScanning] = useState(false);
@@ -313,6 +315,41 @@ const DeepCheckAI = () => {
         {/* Input Section */}
         <div className="card bg-base-200 shadow-xl border border-white/5">
           <div className="card-body p-4 sm:p-6 md:p-10">
+            {/* Mode Tabs */}
+            <div
+              role="tablist"
+              aria-label="Deep Check AI modes"
+              className="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-base-300/80 border border-white/10 mb-6"
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === 'link'}
+                onClick={() => setActiveTab('link')}
+                className={`btn btn-sm sm:btn-md h-auto min-h-10 py-2 leading-tight border-0 rounded-xl font-bold transition-all ${
+                  activeTab === 'link'
+                    ? 'btn-primary text-primary-content shadow'
+                    : 'btn-ghost text-neutral-content/80 hover:text-neutral-content'
+                }`}
+              >
+                Link Scan
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === 'screen'}
+                onClick={() => setActiveTab('screen')}
+                className={`btn btn-sm sm:btn-md h-auto min-h-10 py-2 leading-tight border-0 rounded-xl font-bold transition-all ${
+                  activeTab === 'screen'
+                    ? 'btn-primary text-primary-content shadow'
+                    : 'btn-ghost text-neutral-content/80 hover:text-neutral-content'
+                }`}
+              >
+                Live Screen Check
+              </button>
+            </div>
+
+            <div className={activeTab === 'link' ? '' : 'hidden'}>
             <form
               className="form-control"
               noValidate
@@ -531,6 +568,14 @@ const DeepCheckAI = () => {
                 </div>
               </div>
             )}
+            </div>
+
+            <div className={activeTab === 'screen' ? '' : 'hidden'}>
+              <LiveScreenCheckPanel
+                apiBaseUrl={API_BASE_URL}
+                onSwitchToLinkScan={() => setActiveTab('link')}
+              />
+            </div>
           </div>
         </div>
 
